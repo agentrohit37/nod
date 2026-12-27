@@ -8,26 +8,17 @@ sidebar:
 
 Use this community guide to run Nod on a persistent [Agent37](https://www.agent37.com/) VM with its own HTTPS address.
 
-:::note[Contributor-tested setup]
-A contributor who works at Agent37 ran the checks on this page on 2026-12-24.
-The checks don't establish long-term reliability.
+:::note[Maintained by Agent37]
+Agent37 keeps this page up to date. If a step stops working, open an issue and mention `@agentrohit37`.
 :::
 
-The `agent37-ubuntu` VM uses Ubuntu 26.04 and includes Docker Engine, Compose, Git, and OpenSSL. This setup uses two vCPUs, 8 GB of memory, and a 50 GB disk, which is Nod's suggested starting size. Browser tasks and local models can need more capacity.
+The `agent37-ubuntu` VM includes Docker Engine, Compose, Git, and OpenSSL. This setup uses two vCPUs, 8 GB of memory, and a 50 GB disk, which is Nod's suggested starting size. Browser tasks and local models can need more capacity.
 
 ## Check the cost
 
-Rates checked on 2026-12-24. Check the current [VM prices](https://www.agent37.com/docs/agents-api/vm-instances#sizing-and-price) before creating a machine.
+Check the current [VM prices](https://www.agent37.com/docs/agents-api/vm-instances#sizing-and-price) before creating a machine. A stopped VM still costs money for its disk. Delete the VM to end its charges.
 
-Agent37 charges by the minute from a prepaid balance. This VM costs about US$0.03 per hour while it runs, or US$0.72 per day. Model providers charge separately.
-
-A stopped VM still costs about US$0.13 per day for its disk. Delete the VM to end its charges.
-
-Adding a card gives a new account US$5 credit. Your first top-up also turns on automatic top-up, which buys the same amount again when the balance falls below half of it. Review or turn it off under **Billing** before a disposable test.
-
-:::caution[Keep a balance]
-If the balance runs out, Agent37 pauses the VM and Nod stops. After 30 days without a top-up, it deletes the VM and its data.
-:::
+Your first top-up also turns on [automatic top-up](https://www.agent37.com/docs/agents-api/billing#automatic-top-up). Turn it off under **Billing** before a disposable test.
 
 ## Install Nod
 
@@ -67,7 +58,7 @@ If the balance runs out, Agent37 pauses the VM and Nod stops. After 30 days with
      --header-up "Host: nod-<id>.agent37.app"
    ```
 
-   Agent37 handles HTTPS and forwards requests to port 8080 with an internal `Host` header. Nod only accepts its own public address, so the proxy puts that address back.
+   Agent37 handles HTTPS and forwards requests to port 8080 with an internal `Host` header. Nod needs [its public `Host` header](/deploy/self-host/#use-an-existing-proxy), so the proxy puts it back.
 
 5. Open `https://nod-<id>.agent37.app` and enter `NOD_AUTH_TOKEN` from `.env`. Finish onboarding to connect your own model provider.
 
@@ -77,7 +68,7 @@ The address is public. Nod's server token controls access.
 
 ## What the contributor checked
 
-The checks used Nod commit `06ac45b1` on two VMs of this size. The contributor ran the commands on the VMs through Agent37's [exec API](https://www.agent37.com/docs/agents-api/exec), not SSH.
+A contributor who works at Agent37 ran these checks on 2026-12-24, with Nod commit `06ac45b1` on two VMs of this size. The commands ran through Agent37's [exec API](https://www.agent37.com/docs/agents-api/exec), not SSH. The checks don't establish long-term reliability.
 
 - The source build completed and every container was healthy.
 - The HTTPS address opened Nod. API access without a token, or with a wrong token, returned HTTP 401.
