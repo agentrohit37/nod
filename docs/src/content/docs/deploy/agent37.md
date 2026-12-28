@@ -70,12 +70,12 @@ The address is public. Nod's server token controls access.
 
 A contributor who works at Agent37 ran two rounds of checks. They don't establish long-term reliability.
 
-On 2026-12-28, the contributor followed the install steps once over SSH on a new VM, with Nod commit `a127e32a`:
+On 2026-12-28, the contributor followed the install steps over SSH, up to onboarding, on a new VM with Nod commit `a127e32a`:
 
-- The source build took just over nine minutes, and every container started.
-- The HTTPS address opened Nod. API access worked with the token from `.env` and returned HTTP 401 without a token or with a wrong one.
-- The SSH key was added through Agent37's [SSH keys API](https://www.agent37.com/docs/agents-api/ssh#manage-keys) instead of `npx agent37 ssh setup`. The connection used the same SSH settings.
-- This round stopped before onboarding.
+- The build finished, and every container started.
+- The HTTPS address opened Nod.
+- Nod accepted the token from `.env`. It refused a missing or wrong token with HTTP 401.
+- The contributor added the SSH key through Agent37's API, not with `npx agent37 ssh setup`.
 
 On 2026-12-24, the contributor ran wider checks with Nod commit `06ac45b1` on two VMs of this size. These commands ran through Agent37's [exec API](https://www.agent37.com/docs/agents-api/exec):
 
